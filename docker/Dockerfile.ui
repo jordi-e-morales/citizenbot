@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /workspace
+
+COPY app/ /workspace/app/
+
+RUN pip install --no-cache-dir gradio requests
+
+EXPOSE 7860
+CMD ["python", "-m", "app.ui"]

@@ -1,0 +1,36 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - ./qdrant:/qdrant/storage
+
+  api:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.api
+    env_file: .env
+    volumes:
+      - ./app:/workspace/app
+      - ./data:/workspace/data
+      - ./web_cache.sqlite3:/workspace/web_cache.sqlite3
+    depends_on:
+      qdrant:
+        condition: service_started
+    ports:
+      - "${API_HOST_PORT:-7030}:8000"
+
+  ui:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.ui
+    env_file: .env
+    volumes:
+      - ./app:/workspace/app
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "${UI_HOST_PORT:-7031}:7860"
+

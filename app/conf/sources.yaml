@@ -1,0 +1,21 @@
+# Fuentes oficiales a snapshotear para el RAG
+sources:
+  - name: "Hoy No Circula - SEDEMA"
+    url: "https://www.sedema.cdmx.gob.mx/programas/programa/hoy-no-circula"
+    type: html
+    enabled: true
+
+  - name: "Verificación vehicular CDMX"
+    url: "https://verificentros.cdmx.gob.mx/programa-verificacion"
+    type: html
+    enabled: true
+
+  - name: "Boletines CAMe (calidad del aire)"
+    url: "https://aire.cdmx.gob.mx/"
+    type: html
+    enabled: true
+
+  - name: "Gobierno de la Ciudad de México (trámites)"
+    url: "https://www.cdmx.gob.mx/"
+    type: html
+    enabled: false  # activar según necesidad

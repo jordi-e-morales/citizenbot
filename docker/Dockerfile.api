@@ -1,0 +1,27 @@
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /workspace
+
+# Copiamos el paquete de la app
+COPY app/ /workspace/app/
+
+# Dependencias de Python
+RUN pip install --no-cache-dir \
+    fastapi \
+    uvicorn[standard] \
+    langgraph \
+    langchain-core \
+    langchain-community \
+    langchain-text-splitters \
+    langchain-openai \
+    openai \
+    qdrant-client \
+    tavily-python \
+    requests \
+    pydantic \
+    pypdf \
+    beautifulsoup4 \
+    pandas
+
+EXPOSE 8000
+CMD ["uvicorn", "app.server:api", "--host", "0.0.0.0", "--port", "8000"]

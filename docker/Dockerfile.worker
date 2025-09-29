@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /workspace
+
+COPY app/ /workspace/app/
+
+RUN pip install --no-cache-dir \
+    langgraph \
+    langchain-core \
+    langchain-community \
+    langchain-text-splitters \
+    langchain-openai \
+    qdrant-client \
+    sentence-transformers \
+    tavily-python \
+    requests \
+    pydantic \
+    pypdf \
+    beautifulsoup4 \
+    pandas
+
+CMD ["python", "-m", "app.sync_jobs"]

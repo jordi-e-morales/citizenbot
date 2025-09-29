@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "version": "2025.01",
+    "source": "SEDEMA CDMX",
+    "notes": "Reglas simplificadas para demo; validar contra publicación oficial."
+  },
+  "refs": [
+    "https://www.sedema.cdmx.gob.mx/programas/programa/hoy-no-circula",
+    "https://aire.cdmx.gob.mx/"
+  ],
+  "rules_base": {
+    "holograma_exento": ["00", "0"],
+    "dias_habiles": ["mon", "tue", "wed", "thu", "fri"]
+  }
+}

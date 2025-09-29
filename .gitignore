@@ -1,0 +1,63 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.mypy_cache/
+.pytype/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- IDE/Editor ----
+.vscode/
+.idea/
+*.code-workspace
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Env and secrets (keep .env.example) ----
+.env
+*.env.local
+*.secret
+.secrets/
+*.key
+
+# ---- Data and caches ----
+# Local snapshots (keep the folder, ignore contents)
+data/snapshots/*
+!data/snapshots/.gitkeep
+
+# Qdrant storage volume
+qdrant/**
+
+# Local caches / sqlite
+web_cache.sqlite3
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# ---- Virtual envs ----
+.venv/
+venv/
+env/
+
+# ---- Node (if any tool adds it) ----
+node_modules/
+
+# ---- Docker (optional local overrides/artifacts) ----
+docker-compose.override.yml
+docker-data/
+*.tar

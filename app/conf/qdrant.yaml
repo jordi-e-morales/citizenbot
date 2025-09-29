@@ -1,0 +1,11 @@
+# Configuración de Qdrant (referencial)
+collections:
+  - name: cdmx_docs
+    vectors:
+      size: 384  # Ajusta a 1024 si usas bge-m3
+      distance: cosine
+    payload_indexes:
+      - key: domain
+        type: keyword
+      - key: doc_type
+        type: keyword
